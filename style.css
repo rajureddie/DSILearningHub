@@ -1,0 +1,193 @@
+:root {
+      --primary-blue: #005eb8;
+      --dark-blue: #004a94;
+      --light-blue: #e6f0ff;
+      --accent-gray: #f8f9fa;
+      --text-dark: #333;
+      --text-light: #fff;
+      --box-shadow-light: 0 4px 10px rgba(0,0,0,0.08);
+      --box-shadow-hover: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--accent-gray);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Header */
+    header {
+      width: 100%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--primary-blue);
+      color: var(--text-light);
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-weight: 700;
+    }
+
+    /* Main Container & Layout */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      padding: 2rem 0;
+      flex-grow: 1;
+    }
+
+    .intro-text {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .intro-text h2 {
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-weight: 600;
+      color: var(--primary-blue);
+      margin: 0;
+    }
+
+    .intro-text p {
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: #666;
+      margin-top: 0.5rem;
+    }
+
+    .clusters, .categories, .video-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      animation: fadeInScale 0.6s ease-out forwards;
+    }
+
+    /* Card Styling */
+    .card {
+      background: #fff;
+      padding: 2.5rem 1.5rem;
+      border-radius: 16px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--box-shadow-light);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: var(--box-shadow-hover);
+    }
+
+    .card .icon {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 1rem;
+      transition: transform 0.3s;
+    }
+
+    .card:hover .icon {
+      transform: rotateY(360deg);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--primary-blue);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Video Card Specific Styling */
+    .video-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--box-shadow-light);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--box-shadow-hover);
+    }
+
+    /* ✅ Responsive video container */
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 ratio */
+      height: 0;
+      overflow: hidden;
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .video-info {
+      padding: 1rem;
+      text-align: left;
+    }
+
+    .video-info h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary-blue);
+      margin: 0 0 0.5rem 0;
+    }
+
+    /* Back Button */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 25px;
+      padding: 10px 20px;
+      background: var(--primary-blue);
+      color: var(--text-light);
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+      border: none;
+      text-decoration: none;
+    }
+
+    .back-btn:hover {
+      background: var(--dark-blue);
+      transform: translateX(-5px);
+    }
+
+    /* Animations */
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }

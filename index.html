@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decathlon Learning Hub</title>
+  <link href="style.css" rel="stylesheet"/>
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  
+</head>
+<body>
+  <header>
+    <h1>Decathlon Learning Hub</h1>
+  </header>
+
+  <div class="container">
+    <div id="clusters" class="clusters">
+      <div class="intro-text" style="grid-column: 1 / -1;">
+        <h2>Explore by Sport Cluster</h2>
+        <p>Select a category below to discover tutorials, guides, and tips.</p>
+      </div>
+      <div class="card" onclick="openCluster('mountain')"><span class="icon">🏔️</span><h3>Mountain Sports</h3></div>
+      <div class="card" onclick="openCluster('racket')"><span class="icon">🎾</span><h3>Racket Sports</h3></div>
+      <div class="card" onclick="openCluster('fitness')"><span class="icon">💪</span><h3>Fitness</h3></div>
+      <div class="card" onclick="openCluster('running')"><span class="icon">👟</span><h3>Running & Walking</h3></div>
+      <div class="card" onclick="openCluster('team')"><span class="icon">⚽</span><h3>Team Sports</h3></div>
+      <div class="card" onclick="openCluster('cycling')"><span class="icon">🚴</span><h3>Cycling</h3></div>
+      <div class="card" onclick="openCluster('water')"><span class="icon">🌊</span><h3>Water Sports</h3></div>
+    </div>
+
+    <div id="categories" style="display:none;">
+      <button class="back-btn" onclick="goBack()"><span>←</span> Back</button>
+      <h2 id="clusterTitle" class="intro-text" style="text-align:left; margin-top:0;"></h2>
+      <div class="categories" id="categoryList"></div>
+    </div>
+
+    <div id="videos" style="display:none;">
+      <button class="back-btn" onclick="goBackToCategories()"><span>←</span> Back</button>
+      <h2 id="categoryTitle" class="intro-text" style="text-align:left; margin-top:0;"></h2>
+      <div class="video-section" id="videoList"></div>
+    </div>
+  </div>
+
+  <script src="main.js">
+   
+  </script>
+</body>
+</html>
